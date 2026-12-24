@@ -153,58 +153,6 @@ npx tsc --noEmit
 npm run build
 ```
 
----
-
-## Recent Fixes & Changes Log
-
-### Structure & Configuration
-- Renamed `appp/` → `app/` so Next.js App Router discovers all routes and API handlers.
-- Removed stray 1-byte `app/provider` file.
-- Moved misplaced `sign-up` route from `app/(auth)/sign-in/sign-up/page.tsx` → `app/(auth)/sign-up/page.tsx`.
-- Updated `typescript` to `^5.8.3` in `package.json` to resolve the `inngest@3.52.7` peer dependency conflict.
-- Migrated `next.config.ts` from deprecated `images.domains` to `images.remotePatterns`.
-- Updated `configs/db.tsx` and `drizzle.config.ts` to prefer `DATABASE_URL` (server-side) with fallback to `NEXT_PUBLIC_NEON_DB_CONNECTION_STRING`.
-- Added `.env.example` and `.gitignore` (protecting `.env.local`, `node_modules/`, `.next/`).
-- Updated `app/layout.tsx` metadata to **TubePulse - AI YouTube Analytics**.
-
-### Backend API & Inngest
-- Restored the commented-out `POST` handler in `app/api/generate-thumbnail/route.tsx`.
-- Replaced misplaced thumbnail logic in `app/api/user/route.ts` with proper `POST`/`GET` handlers synced to `usersTable`.
-- Added server-side proxy `app/api/inngest/status/route.ts` and updated `services/GlobalApi.tsx` so `INNGEST_SIGNING_KEY` is never exposed to the browser.
-- Fixed `app/api/thumbnail-search/route.tsx`: added OpenRouter `baseURL`, switched to lazy client initialization (fixes build-time error without `OPENROUTER_API_KEY`), added query encoding and empty/error guards.
-- Fixed `app/api/trending-keywords/route.tsx`: stopped stripping spaces from user queries, added missing-query validation and error handling.
-- Fixed `app/api/outlier/route.tsx`: added query validation, URL-encoded params, empty-result and divide-by-zero guards.
-- Updated `app/api/optimize-video/route.ts` to support `youtu.be` short links and validate input; added empty-item guards in `app/api/report-generate/route.ts` and `app/api/ai-content-generator/route.tsx`.
-- Fixed `inngest/functions.ts`: lowercase `imagekit` import, `YYYY-MM-DD` date format (was `yyyy-mm-DD`), lazy service clients, base64-to-`Buffer` upload handling, safe JSON parsing, Replicate URL extraction, and consistent return shapes matching the UI.
-
-### Frontend & UI
-- Fixed `app/provider.tsx` to stop gating the public `/` landing page behind `<RedirectToSignIn />` and removed duplicate `<SidebarProvider>`; added silent user sync (`POST /api/user`) on sign-in.
-- Consolidated dashboard layout in `app/(routes)/provider.tsx` with a single `<SidebarProvider>`, `<AppSidebar />`, and `<AppHeader />`.
-- Fixed `app/_components/AppSidebar.tsx`: leading `/` on all links, `/logo.svg` path, `bg-gray-200` typo, and Next.js `<Link>`.
-- Fixed `app/(routes)/thumbnail-search/page.tsx`: corrected `?thumbnailUrl=` query param (missing `=`), added URL encoding and error handling.
-- Fixed `app/(routes)/ai-content-generator/page.tsx` & `ContentDisplay.tsx`: removed premature `setLoading(false)`, read `runStatus[0].output`, handled failed/cancelled states.
-- Fixed `app/(routes)/ai-thumbnail-generator/page.tsx`: removed Node `path` import from client component, guarded `has?.({ plan: 'premium' })`, fixed image removal button, handled failed/cancelled states.
-- Fixed `app/(routes)/trending-keywords/page.tsx` & `KeywordsList.tsx`: aligned output parsing, added React `key` prop, displayed `related_queries`.
-- Fixed minor Tailwind typos (`md:grid-cols-3`, `items-center text-xs`, `animate-spin`, `rounded-sm`, `gap-2`) and external `https://` link on the landing page.
-
----
-
-## Pushing to GitHub
-
-See the `.gitignore` included in this repo — it keeps `node_modules/`, `.next/`, and `.env.local` out of Git while tracking `.env.example`.
-
-```bash
-git init
-git add .
-git status   # double-check .env.local and node_modules are NOT listed
-git commit -m "Fix Next.js structure, API routes, Inngest workflows, and UI"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
-```
-
----
-
 ## License
 
 For educational and project use.
